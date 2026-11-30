@@ -4,6 +4,8 @@ Um rosário 3D que flutua no céu ao entardecer e responde ao toque, para rezar 
 no navegador ou no celular. Feito com **Three.js** e **Vite**, é um PWA instalável que
 funciona sem internet depois da primeira visita.
 
+**[Abrir o rosário](https://joaobarreto3.github.io/rosario/)**
+
 ![Rosário 3D flutuando num céu ao entardecer, com guirlanda de flores e o nome Santo Terço](docs/prints/desktop.png)
 
 ## O que dá pra fazer
@@ -55,9 +57,14 @@ npm run dev
 
 ## Publicar
 
-Envie a pasta `dist/` para GitHub Pages, Netlify ou Cloudflare Pages. Abrindo o link no
-celular, dá para adicionar à tela inicial. A instalação exige HTTPS (localhost também vale;
-IP da rede local, não).
+O site sai da branch `gh-pages`, que guarda só o build. Para atualizar:
+
+```bash
+npm run build
+npx gh-pages -d dist --dotfiles
+```
+
+Abrindo o link no celular, dá para adicionar à tela inicial.
 
 ## Onde fica cada coisa
 
