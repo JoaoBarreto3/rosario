@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Rosário no céu</title>
+  <link rel="stylesheet" href="./src/estilo.css" />
+  <meta name="theme-color" content="#8a96a8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icone.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+<body>
+  <canvas id="moldura" aria-hidden="true"></canvas>
+  <div id="tutorial">
+    <h1>Tutorial: como rezar o Rosário</h1>
+    <p id="tutorialPasso" aria-live="polite"></p>
+  </div>
+  <div id="dica">
+    <span class="mouse">clique numa conta ou na cruz para ver a reza · segure para marcar como rezada, na ordem, a partir da cruz<br>arraste uma conta para puxar · arraste perto para passar a mão · arraste o fundo para girar</span>
+    <span class="toque">toque numa conta ou na cruz para ver a reza<br>segure para marcar, na ordem<br>arraste para puxar · deslize perto para passar a mão<br>deslize o fundo para girar · pinça para zoom</span>
+  </div>
+  <section id="reza" aria-live="polite" aria-labelledby="rezaTitulo" hidden>
+    <header>
+      <span id="rezaTitulo"></span>
+      <button id="rezaFechar" aria-label="Fechar">×</button>
+    </header>
+    <div id="rezaCorpo"></div>
+  </section>
+  <nav id="barra" aria-label="Escolher o terço">
+    <button id="bAnterior" class="seta" aria-label="Terço anterior"></button>
+    <div id="nomeTerco" aria-live="polite"></div>
+    <button id="bProximo" class="seta" aria-label="Próximo terço"></button>
+  </nav>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

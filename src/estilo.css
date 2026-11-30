@@ -1,0 +1,115 @@
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #0c0608; font-family: Georgia, serif;
+  overscroll-behavior: none;            /* sem "puxar pra atualizar" no celular */
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas { display: block; touch-action: none; }
+#moldura { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- escolha do terço: só o nome, entre setas ---------- */
+@font-face {
+  font-family: 'Goudy Bookletter'; font-display: swap;
+  src: url('./iluminura/goudy-bookletter-1911.woff2?inline') format('woff2'); /* embutida: não depende de outro pedido */
+}
+#barra {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 2;
+  display: flex; align-items: center; gap: 4px; pointer-events: none;
+}
+.seta {
+  flex: none; width: 48px; height: 56px; padding: 0; border: 0; cursor: pointer; pointer-events: auto;
+  touch-action: manipulation;               /* sem zoom de toque duplo */
+  background: url('./iluminura/seta.svg') center / 40px 40px no-repeat;
+  filter: drop-shadow(0 0 4px #fff6e6b0); transition: transform .15s;
+}
+#bAnterior { transform: scaleX(-1); }
+#bProximo:active { transform: scale(.88); }
+#bAnterior:active { transform: scale(-.88, .88); }
+.seta:focus-visible { outline: 2px solid #b92f1a; border-radius: 4px; }
+#nomeTerco { display: grid; justify-items: center; align-items: center; }
+.nome {
+  grid-area: 1 / 1; display: flex; align-items: flex-end; gap: 7px;
+  visibility: hidden; opacity: 0; transition: opacity .35s;
+}
+.nome.ativo { visibility: visible; opacity: 1; }
+.capitular {
+  flex: none; width: 70px; height: 70px;
+}
+.capitular canvas { width: 100%; height: 100%; touch-action: auto; }
+.resto {
+  max-width: 5.4em; text-wrap: balance;     /* em duas linhas, ao lado da capitular */
+  color: #1d1712; font: 27px/1.1 'Goudy Bookletter', Georgia, serif; padding-bottom: 3px;
+  text-shadow: 0 0 3px #fff6e6, 0 0 10px #fff6e6, 0 0 18px #fff6e6;
+}
+.leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 760px) and (min-height: 521px) {
+  .capitular { width: 92px; height: 92px; }
+  .resto { max-width: none; white-space: nowrap; font-size: 42px; padding-bottom: 6px; }
+  .seta { width: 64px; height: 72px; background-size: 54px 54px; }
+}
+
+/* ---------- tutorial: canto de cima, à direita ---------- */
+#tutorial {
+  position: fixed; top: calc(10px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right));
+  max-width: 104px; text-align: right; pointer-events: none; color: #1d1712;
+  text-shadow: 0 0 3px #fff6e6, 0 0 10px #fff6e6, 0 0 18px #fff6e6;
+}
+#tutorial h1 { margin: 0; font: 16px/1.1 'Goudy Bookletter', Georgia, serif; }
+#tutorial p { margin: 4px 0 0; font-size: 12px; line-height: 1.25; }
+@media (min-width: 760px) and (min-height: 521px) {
+  #tutorial { top: 22px; right: 28px; max-width: none; }
+  #tutorial h1 { font-size: 30px; }
+  #tutorial p { font-size: 17px; }
+}
+
+#dica {
+  position: fixed; top: calc(var(--moldura) + 18px); left: 0; right: 0;
+  text-align: center; color: #ffffffd9; font: 13px/1.45 sans-serif; pointer-events: none;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000a; padding: 0 calc(var(--moldura) + 12px);
+  transition: opacity 1.2s;
+}
+#dica.some { opacity: 0; }
+.toque { display: none; }
+@media (pointer: coarse) {              /* celular / tablet */
+  .mouse { display: none; } .toque { display: inline; }
+}
+@media (orientation: landscape) and (max-height: 520px) {  /* celular deitado */
+  #barra { left: auto; transform: none; right: calc(4px + env(safe-area-inset-right)); gap: 0; }
+  .capitular { width: 54px; height: 54px; }
+  .resto { font-size: 21px; }
+  .seta { width: 44px; background-size: 34px 34px; }
+  #dica { font-size: 12px; padding: 0 140px; }
+}
+
+#reza {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(92px + env(safe-area-inset-bottom)); /* acima do nome do terço */
+  width: min(440px, calc(100vw - 2 * var(--moldura) - 12px)); height: 30vh; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  background: #140c12d9; color: #f4ece4; border: 1px solid #ffffff26; border-radius: 14px;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+#reza[hidden] { display: none; }
+#reza header { display: flex; align-items: center; gap: 8px; padding: 4px 4px 0 16px; }
+#rezaTitulo { flex: 1; font-size: 13px; color: #ffcf9a; }
+#rezaFechar {
+  width: 44px; height: 44px; border: 0; background: none; color: inherit;
+  font-size: 22px; cursor: pointer; touch-action: manipulation;
+}
+#rezaCorpo { overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 14px; }
+#rezaCorpo h2 { font-size: 17px; margin: 4px 0; font-weight: normal; }
+#rezaCorpo p { font-size: 16px; line-height: 1.5; margin: 0 0 14px; }
+#rezaCorpo p:last-child { margin-bottom: 0; }
+@media (min-width: 760px) { #reza { bottom: calc(114px + env(safe-area-inset-bottom)); } } /* nome maior */
+@media (min-width: 900px) {                 /* computador: ao lado do rosário */
+  #reza {
+    left: auto; right: 24px; bottom: auto; top: 50%; transform: translateY(-50%);
+    width: min(360px, 30vw); height: auto; max-height: 70vh;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {  /* celular deitado */
+  #reza {
+    left: calc(var(--moldura) + 8px); right: auto; bottom: auto; top: 50%;
+    transform: translateY(-50%); width: 34vw; height: auto; max-height: calc(100vh - 24px);
+  }
+}
