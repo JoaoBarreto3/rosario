@@ -1,7 +1,7 @@
 // Guarda o app no aparelho pra abrir sem internet.
 // Estratégia: responde na hora com o que está guardado e atualiza por trás.
-const CACHE = 'rosario-9206525f';
-const ARQUIVOS = ["./","assets/index-Cdgzea9B.js","assets/index-CoChROci.css","apple-touch-icon.png","icone-192.png","icone-512.png","icone.svg","manifest.webmanifest"]; // preenchido pelo build (vite.config.js)
+const CACHE = 'rosario-c39661af';
+const ARQUIVOS = ["./","assets/index-B7UtSyKu.js","assets/index-DGFR0MmW.css","apple-touch-icon.png","icone-192.png","icone-512.png","icone.svg","manifest.webmanifest"]; // preenchido pelo build (vite.config.js)
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)));
