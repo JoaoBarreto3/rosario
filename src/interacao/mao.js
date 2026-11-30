@@ -117,8 +117,20 @@ export function criarMao({ aoTocar, aoSegurar }) {
     segurando.pin = segurando.p.clone();
   }
 
+  // segundo dedo na tela: larga o rosário e entrega os dois dedos pro zoom da câmera
+  let toque = null, repassando = false;
+  function virarPinca(e) {
+    desfazerSeFoiCurta(e);
+    soltarTudo();
+    repassando = true;
+    renderer.domElement.dispatchEvent(new PointerEvent('pointerdown', toque));
+    repassando = false;
+  }
+
   renderer.domElement.addEventListener('pointerdown', (e) => {
-    if (dedo !== null) return;
+    if (repassando) return;
+    if (dedo !== null) { if (e.pointerType === 'touch' && !segurando) virarPinca(e); return; }
+    toque = e;
     lerPonteiro(e);
     rosario.grupo.updateMatrixWorld(true);
     const hit = raycaster.intersectObjects(rosario.clicaveis, true)[0];

@@ -51,16 +51,50 @@ canvas { display: block; touch-action: none; }
 /* ---------- tutorial: canto de cima, à direita ---------- */
 #tutorial {
   position: fixed; top: calc(10px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right));
+  display: flex; flex-direction: column; align-items: flex-end;
   max-width: 104px; text-align: right; pointer-events: none; color: #1d1712;
   text-shadow: 0 0 3px #fff6e6, 0 0 10px #fff6e6, 0 0 18px #fff6e6;
 }
 #tutorial h1 { margin: 0; font: 16px/1.1 'Goudy Bookletter', Georgia, serif; }
 #tutorial p { margin: 4px 0 0; font-size: 12px; line-height: 1.25; }
+@media (max-width: 759px), (max-height: 520px) {   /* celular: as contas passam por trás do texto */
+  #tutorial > div { margin: -4px -6px 0 0; padding: 4px 6px 5px; border-radius: 8px; background: #fff6e6cc; }
+}
 @media (min-width: 760px) and (min-height: 521px) {
-  #tutorial { top: 22px; right: 28px; max-width: none; }
+  #tutorial { top: 22px; right: 28px; max-width: none; flex-direction: row; align-items: center; gap: 16px; }
   #tutorial h1 { font-size: 30px; }
   #tutorial p { font-size: 17px; }
 }
+
+/* ---------- livrinho ---------- */
+#bLivro {
+  flex: none; width: 48px; height: 48px; margin: 4px -4px 0 0; padding: 0; border: 0; cursor: pointer;
+  pointer-events: auto; touch-action: manipulation;
+  background: url('./iluminura/livro.svg') center / 42px 42px no-repeat;
+  filter: drop-shadow(0 0 4px #fff6e6b0); transition: transform .15s;
+}
+@media (min-width: 760px) and (min-height: 521px) {
+  #bLivro { width: 64px; height: 64px; margin: 0; background-size: 56px 56px; }
+}
+#bLivro:active { transform: scale(.88); }
+#bLivro:focus-visible, #guiaFechar:focus-visible { outline: 2px solid #b92f1a; border-radius: 4px; }
+#guia {
+  width: min(620px, calc(100vw - 28px)); max-height: min(760px, calc(100dvh - 40px)); box-sizing: border-box;
+  padding: 0; border: 1px solid #c79a6b; border-radius: 10px; overflow-y: auto; overscroll-behavior: contain;
+  background: #fff8ea; color: #1d1712; box-shadow: 0 10px 50px #2a173066;
+}
+#guia::backdrop { background: #3a254866; }
+#guiaPagina { padding: 22px 24px 26px; }
+#guiaFechar {
+  position: sticky; top: 6px; float: right; width: 44px; height: 44px; margin: -12px -14px 0 8px; padding: 0;
+  border: 0; border-radius: 50%; background: #fff8ea; color: #1d3c82; font-size: 26px; line-height: 1;
+  cursor: pointer; touch-action: manipulation;
+}
+#guia h2 { margin: 0 0 10px; color: #24479a; font: 27px/1.15 'Goudy Bookletter', Georgia, serif; }
+#guia ul + h2 { margin-top: 24px; padding-top: 20px; border-top: 1px solid #e3c9a4; }
+#guia ul, #guia ol { margin: 0; padding-left: 1.4em; font-size: 16px; line-height: 1.5; }
+#guia li { margin-bottom: 8px; }
+#guia li::marker { color: #b92f1a; }
 
 #dica {
   position: fixed; top: calc(var(--moldura) + 18px); left: 0; right: 0;

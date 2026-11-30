@@ -29,6 +29,13 @@ export const AMORTECIMENTO = 0.965; // menor = movimento mais "freado", sem quic
 // ---------- CORRENTE ----------
 export const R_ELO = 0.016, ESP_ELO = 0.0045, PASSO_ELO = 0.032;
 
+// ---------- CELULAR: a tela acompanha a conta da vez ----------
+export const PERTO = {
+  altura: 2.2,          // quanto do terço cabe na altura livre da tela
+  folgaTopo: 0.75,      // no alto, desce o arco pra ele não ficar atrás das flores
+  minimo: 170, maximo: 250, // px por unidade (uma conta pequena tem 0,12 de largura)
+};
+
 // ---------- MÃO ----------
 export const RAIO_MAO = 0.32; // alcance da mão (mouse ou dedo) em volta do toque
 export const TEMPO_PRESSAO = 500; // ms segurando a conta parada pra marcar ou desmarcar

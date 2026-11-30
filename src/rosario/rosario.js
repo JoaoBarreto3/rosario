@@ -23,6 +23,12 @@ export class Rosario {
     this.acumulador = 0;
   }
 
+  // conta da vez (a medalha, quando terminou): onde ela mora, sem contar os puxões
+  get casaDaVez() {
+    const conta = this.terco.proxima ?? this.terco.medalha;
+    return this.particulas.find((q) => q.conta === conta).casa;
+  }
+  get corpo() { return this.fisica.corpo; }
   get centro() { return this.fisica.corpo.position; }
   get clicaveis() { return this.pecas.clicaveis; }
 

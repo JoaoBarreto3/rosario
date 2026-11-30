@@ -15,12 +15,31 @@
 <body>
   <canvas id="moldura" aria-hidden="true"></canvas>
   <div id="tutorial">
-    <h1>Tutorial: como rezar o Rosário</h1>
-    <p id="tutorialPasso" aria-live="polite"></p>
+    <div>
+      <h1>Tutorial: como rezar o Rosário</h1>
+      <p id="tutorialPasso" aria-live="polite"></p>
+    </div>
+    <button id="bLivro" aria-label="Abrir o guia: como usar o app e como rezar" aria-haspopup="dialog"></button>
   </div>
+  <dialog id="guia" aria-label="Guia">
+    <div id="guiaPagina">
+      <button id="guiaFechar" aria-label="Fechar">×</button>
+      <h2>Como usar o app</h2>
+      <ul>
+        <li><b>Ler a reza:</b> <span class="mouse">clique</span><span class="toque">toque</span> numa conta, na medalha ou na cruz.</li>
+        <li><b>Marcar como rezada:</b> segure a conta por um instante, até ela acender. Comece pela cruz e siga a ordem: cada conta só acende depois da anterior. Para desfazer, segure a última acesa.</li>
+        <li><b>Saber onde está:</b> a conta da vez aparece embaixo do título<span class="toque">, e a tela acompanha: sobe por um lado do terço e desce pelo outro, até a medalha</span>.</li>
+        <li><b>Mexer no terço:</b> arraste uma conta para puxar, ou arraste perto dela para passar a mão.</li>
+        <li><b>Girar e aproximar:</b> <span class="mouse">arraste o fundo para girar e use a roda do mouse para o zoom</span><span class="toque">deslize o fundo para girar e use a pinça para o zoom</span>.</li>
+        <li><b>Trocar de terço:</b> use as setas ao lado do nome. As contas acesas continuam acesas.</li>
+      </ul>
+      <h2 id="guiaTerco"></h2>
+      <ol id="guiaPassos"></ol>
+    </div>
+  </dialog>
   <div id="dica">
     <span class="mouse">clique numa conta ou na cruz para ver a reza · segure para marcar como rezada, na ordem, a partir da cruz<br>arraste uma conta para puxar · arraste perto para passar a mão · arraste o fundo para girar</span>
-    <span class="toque">toque numa conta ou na cruz para ver a reza<br>segure para marcar, na ordem<br>arraste para puxar · deslize perto para passar a mão<br>deslize o fundo para girar · pinça para zoom</span>
+    <span class="toque">toque numa conta para ver a reza<br>segure para marcar, começando pela cruz</span>
   </div>
   <section id="reza" aria-live="polite" aria-labelledby="rezaTitulo" hidden>
     <header>

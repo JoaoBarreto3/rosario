@@ -13,6 +13,7 @@ export class MenuRosarios {
     document.getElementById('bAnterior').onclick = () => this.andar(-1);
     document.getElementById('bProximo').onclick = () => this.andar(1);
     addEventListener('keydown', (e) => {
+      if (document.querySelector('dialog[open]')) return; // lendo o guia
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === 'ArrowLeft') this.andar(-1);
       if (e.key === 'ArrowRight') this.andar(1);

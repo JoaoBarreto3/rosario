@@ -12,6 +12,8 @@ funciona sem internet depois da primeira visita.
 
 - **Rezar conta por conta:** toque numa conta ou na cruz para ler a reza. No Santo Terço, os mistérios seguem o dia da semana.
 - **Seguir a ordem certa:** segure a conta para marcá-la como rezada; ela fica branca e acende. Cada conta só acende depois da anterior, começando na cruz; a medalha, com o encerramento próprio de cada terço (no Santo Terço, a Salve-Rainha), é sempre a última. O canto superior direito mostra a conta de agora.
+- **Consultar o livrinho:** ao lado do tutorial, ensina a usar o app e a rezar o terço escolhido, passo a passo.
+- **Rezar no celular com contas grandes:** a tela começa na cruz, sobe por um lado do terço conforme as contas acendem e desce pelo outro, até a medalha. A pinça mostra o terço inteiro.
 - **Mexer no rosário:** puxe uma conta, passe a mão por perto, gire o céu ou dê zoom. A corrente balança e volta sozinha ao lugar.
 - **Trocar de terço** pelas setas da tela ou do teclado: Santo Terço, Terço da Misericórdia e Terço de São Bento. As contas já marcadas continuam marcadas.
 
@@ -27,9 +29,9 @@ funciona sem internet depois da primeira visita.
 
 ### Celular
 
-| Início | Contas rezadas | Reza |
-| --- | --- | --- |
-| ![Tela inicial no celular](docs/prints/celular.png) | ![Contas rezadas no celular](docs/prints/celular-contas-rezadas.png) | ![Painel da reza no celular](docs/prints/celular-reza.png) |
+| Início | Contas rezadas | Reza | Livrinho |
+| --- | --- | --- | --- |
+| ![Tela inicial no celular](docs/prints/celular.png) | ![Contas rezadas no celular](docs/prints/celular-contas-rezadas.png) | ![Painel da reza no celular](docs/prints/celular-reza.png) | ![Guia aberto no celular](docs/prints/celular-guia.png) |
 
 Prints em Chrome headless; os de celular são numa tela simulada de 390 × 844.
 
@@ -52,7 +54,7 @@ npm run dev
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | abre em http://localhost:5173 enquanto mexe no código (no celular: `http://IP-DO-PC:5173`) |
-| `npm run build` | gera o app final em `dist/` (~635 KB de código, ~190 KB comprimido) |
+| `npm run build` | gera o app final em `dist/` (~640 KB de código, ~190 KB comprimido) |
 | `npm run preview` | testa o `dist/` em http://localhost:4173 |
 
 ## Publicar
@@ -81,7 +83,7 @@ src/
   main.js                cria as partes, liga umas nas outras e roda o loop
   config.js              AJUSTES: céu, tamanhos, física, brilho
   estilo.css             visual do menu, da dica e do painel
-  iluminura/             setas (SVG) e fonte do nome do terço
+  iluminura/             setas e livrinho (SVG) e fonte do nome do terço
   moldura/               guirlanda no canto da tela, nas cores da capitular
     moldura.js           tamanho e posição
     guirlanda.js         onde vai cada flor
@@ -106,6 +108,7 @@ src/
     mao.js               mouse e toque
     reza.js              painel com a reza
     menu.js              nome do terço e setas pra trocar
+    guia.js              livrinho: como usar o app e como rezar
     tutorial.js          título do tutorial e a conta de agora
     dica.js              texto de ajuda
   pwa/

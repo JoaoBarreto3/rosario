@@ -10,6 +10,7 @@ import { Rosario } from './rosario/rosario.js';
 import { criarMao } from './interacao/mao.js';
 import { PainelReza } from './interacao/reza.js';
 import { MenuRosarios } from './interacao/menu.js';
+import { Guia } from './interacao/guia.js';
 import { Tutorial } from './interacao/tutorial.js';
 import './interacao/dica.js';
 import './pwa/registrar.js';
@@ -18,6 +19,7 @@ const relogio = new THREE.Clock();
 let rosario = null, anterior = 0;
 
 const tutorial = new Tutorial();
+const guia = new Guia();
 const painel = new PainelReza({ aoOcupar: reservarEmbaixo });
 const mao = criarMao({
   aoTocar: (conta) => painel.mostrar(rosario.terco, conta),
@@ -35,6 +37,7 @@ function usarTerco(terco) {
     montarRosario(terco);
   }
   menu.marcar(terco);
+  guia.atualizar(terco);
   tutorial.atualizar(terco);
 }
 
@@ -64,7 +67,7 @@ function animar() {
   mao.aplicar();
   rosario.simular(t, dt, mao.mexendo);
   rosario.desenhar(dt);
-  seguir(rosario.centro);
+  seguir(rosario, dt);
 
   renderer.render(scene, camera);
   requestAnimationFrame(animar);

@@ -4,6 +4,7 @@ import type { Contas } from './contas';
 export abstract class Terco {
   abstract readonly id: string;
   abstract readonly nome: string;
+  abstract readonly guia: string[]; // como rezar, passo a passo (o livrinho)
   abstract readonly cruz: Contas;
   abstract readonly pingente: Contas[]; // da cruz até a medalha
   abstract readonly medalha: Contas;
